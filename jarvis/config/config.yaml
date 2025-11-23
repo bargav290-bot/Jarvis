@@ -1,0 +1,112 @@
+# AI Jarvis Configuration
+
+# AI Model Settings
+ai:
+  primary_model: "openai"  # openai or local
+  openai:
+    model: "gpt-4-turbo-preview"
+    temperature: 0.7
+    max_tokens: 1000
+  local:
+    provider: "ollama"  # ollama or llama.cpp
+    model: "llama3"
+    base_url: "http://localhost:11434"
+    temperature: 0.7
+    max_tokens: 1000
+  fallback_enabled: true
+  fallback_to_local: true
+
+# Audio Settings
+audio:
+  input_device: null  # null = default device
+  output_device: null  # null = default device
+  sample_rate: 16000
+  channels: 1
+  chunk_size: 1024
+  record_timeout: 3.0  # seconds to record after wake word
+
+# Wake Word Settings
+wake_word:
+  enabled: true
+  phrase: "hey jarvis"
+  sensitivity: 0.5  # 0.0 to 1.0
+  provider: "porcupine"  # porcupine or vad
+  porcupine:
+    access_key: ""  # Get from Picovoice Console
+    keyword_path: null  # Custom keyword file path
+
+# Speech Recognition
+speech_recognition:
+  primary: "whisper"  # whisper or vosk
+  whisper:
+    model: "base"  # tiny, base, small, medium, large
+    language: "en"
+  vosk:
+    model_path: "models/vosk-model-en-us-0.22"
+    language: "en"
+
+# Text-to-Speech
+tts:
+  primary: "openai"  # openai, elevenlabs, or system
+  openai:
+    voice: "alloy"  # alloy, echo, fable, onyx, nova, shimmer
+    speed: 1.0
+  elevenlabs:
+    voice_id: ""  # Set in .env
+    stability: 0.5
+    similarity_boost: 0.75
+
+# Smart Home
+smart_home:
+  enabled: true
+  home_assistant:
+    enabled: true
+    url: ""  # Set in .env
+    token: ""  # Set in .env
+    verify_ssl: true
+  mqtt:
+    enabled: true
+    broker_host: ""  # Set in .env
+    broker_port: 1883
+    username: ""  # Set in .env
+    password: ""  # Set in .env
+    topic_prefix: "jarvis"
+
+# Skills Configuration
+skills:
+  enabled:
+    - conversation
+    - web_search
+    - smart_home
+    - system_control
+    - calendar
+    - weather
+    - email
+    - file_manager
+    - media
+  disabled: []
+
+# Memory Settings
+memory:
+  enabled: true
+  storage_path: "data/memory"
+  storage_type: "json"  # json or sqlite
+  max_context_length: 10  # number of recent messages to remember
+  persist_preferences: true
+
+# Security
+security:
+  allow_system_commands: true
+  require_confirmation: false  # Require confirmation for dangerous commands
+  command_whitelist: []  # Empty = allow all, or specify allowed commands
+  command_blacklist:
+    - "rm -rf"
+    - "format"
+    - "del /f /s /q"
+
+# Logging
+logging:
+  level: "INFO"  # DEBUG, INFO, WARNING, ERROR
+  file: "jarvis.log"
+  console: true
+

@@ -1,0 +1,61 @@
+# Skills-Specific Configuration
+
+conversation:
+  enabled: true
+  personality: "helpful"
+  tone: "professional"
+  use_memory: true
+
+web_search:
+  enabled: true
+  provider: "duckduckgo"  # duckduckgo or google
+  max_results: 5
+  summarize_results: true
+
+smart_home:
+  enabled: true
+  auto_discover_devices: true
+  device_groups:
+    lights: []
+    thermostats: []
+    switches: []
+
+system_control:
+  enabled: true
+  allowed_apps:
+    - "notepad"
+    - "calculator"
+    - "chrome"
+    - "firefox"
+  require_confirmation: false
+
+calendar:
+  enabled: true
+  provider: "google"  # google or local
+  sync_interval: 300  # seconds
+  reminder_advance: 15  # minutes before event
+
+weather:
+  enabled: true
+  default_location: ""  # Auto-detect if empty
+  units: "metric"  # metric or imperial
+  cache_duration: 3600  # seconds
+
+email:
+  enabled: true
+  provider: "imap"  # imap or gmail_api
+  check_interval: 300  # seconds
+  max_unread: 10
+
+file_manager:
+  enabled: true
+  search_paths:
+    - "~/Documents"
+    - "~/Downloads"
+  max_search_results: 20
+
+media:
+  enabled: true
+  default_player: "system"  # system, vlc, or spotify
+  volume_control: true
+
